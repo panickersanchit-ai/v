@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megha 💘 Sanchit</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff2d86;
+  --pink2:#ff6fb1;
+  --violet:#7c4dff;
+  --aqua:#3dd9ff;
+  --gold:#ffd166;
+}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family:"Poppins", system-ui, sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),
+    url("us.jpg.png") center/cover no-repeat fixed;
+  overflow:hidden;
+}
+
+/* floating sparkles */
+.sparkle{
+  position:fixed;
+  font-size:16px;
+  opacity:.18;
+  pointer-events:none;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp{
+  from{ transform: translateY(20vh); opacity:0; }
+  10%{ opacity:.18; }
+  to{ transform: translateY(-120vh); opacity:0; }
+}
+
+/* outer box (already resized earlier) */
+.cardWrap{
+  width:min(560px,88vw);
+  position:relative;
+}
+.cardWrap::before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:26px;
+  background: linear-gradient(135deg,var(--pink),var(--violet),var(--aqua),var(--gold),var(--pink2));
+  filter: drop-shadow(0 18px 55px rgba(255,45,134,.25));
+  animation:hue 6s linear infinite;
+}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+
+.card{
+  position:relative;
+  border-radius:26px;
+  padding:18px 16px 16px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  text-align:center;
+  box-shadow:0 22px 80px rgba(0,0,0,.3);
+}
+
+.title{
+  font-family:"Pacifico",cursive;
+  font-size:34px;
+  margin:0;
+}
+.subtitle{
+  font-size:14px;
+  margin-bottom:14px;
+}
+.subtitle span{color:#c2185b;font-weight:800}
+
+/* envelope */
+.envWrap{
+  width:260px;
+  aspect-ratio:14/10;
+  margin:12px auto;
+  cursor:pointer;
+  position:relative;
+}
+.env{
+  position:absolute; inset:0;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fff,#ffe3ef);
+  box-shadow:0 14px 35px rgba(0,0,0,.18);
+}
+.flap{
+  position:absolute; inset:0;
+  background:#ffd0e4;
+  clip-path:polygon(0 0,50% 55%,100% 0);
+  transform-origin:top;
+  transition:.6s;
+}
+.letter{
+  position:absolute;
+  left:10%; width:80%;
+  bottom:10%; height:72%;
+  background:#fff;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  text-align:center;
+  transform:translateY(30%);
+  transition:.6s;
+}
+.open .flap{transform:rotateX(160deg)}
+.open .letter{transform:translateY(-10%)}
+
+/* buttons */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  position:relative;
+  min-height:64px;
+}
+button{
+  border:none;
+  padding:12px 18px;
+  border-radius:999px;
+  font-size:16px;
+  cursor:pointer;
+  font-weight:700;
+}
+#yes{
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  color:#fff;
+}
+#no{
+  background:#eee;
+  position:relative;
+}
+
+.msg{
+  margin-top:14px;
+  font-size:20px;
+  font-weight:800;
+  color:#c2185b;
+  min-height:28px;
+}
+
+/* heart pop */
+.pop{
+  position:fixed;
+  left:var(--x);
+  top:var(--y);
+  font-size:var(--s);
+  animation:pop 1.6s ease forwards;
+  pointer-events:none;
+}
+@keyframes pop{
+  0%{opacity:0}
+  12%{opacity:1}
+  100%{transform:translateY(-170px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cardWrap">
+  <div class="card">
+    <div class="title">Will you be my Valentine? 💘</div>
+    <div class="subtitle"><span>Megha</span>, this one’s for you 🥺👉👈</div>
+
+    <div class="envWrap" id="env">
+      <div class="env">
+        <div class="flap"></div>
+        <!-- ⭐ ID added for celebration text swap -->
+        <div class="letter" id="letterText">Be my Valentine?</div>
+      </div>
+    </div>
+
+    <div class="buttons" id="btnArea">
+      <button id="yes">Yes 💞</button>
+      <button id="no">No 🙈</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<script>
+const env=document.getElementById("env");
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const msg=document.getElementById("msg");
+const btnArea=document.getElementById("btnArea");
+
+/* hearts */
+function hearts(n=50){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div");
+    h.className="pop";
+    h.textContent=["💖","💘","💗","💞","✨"][Math.floor(Math.random()*5)];
+    h.style.setProperty("--x",Math.random()*100+"vw");
+    h.style.setProperty("--y",(60+Math.random()*30)+"vh");
+    h.style.setProperty("--s",(16+Math.random()*22)+"px");
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1600);
+  }
+}
+
+/* NO dodges */
+function dodge(){
+  const r=btnArea.getBoundingClientRect();
+  no.style.position="absolute";
+  no.style.left=Math.random()*(r.width-80)+"px";
+  no.style.top=Math.random()*(r.height-40)+"px";
+}
+no.onmouseenter=dodge;
+no.onclick=e=>{e.preventDefault();dodge();startMusic();}
+
+/* YES — OPTION A celebration */
+yes.onclick=()=>{
+  env.classList.add("open");
+
+  document.getElementById("letterText").innerHTML =
+    "🎉 Yayyy!!! 💖<br>It’s a YES 💞";
+
+  msg.textContent="Come down, I’m waiting for you ❤️";
+  hearts(60);
+  yes.disabled=true;
+  no.disabled=true;
+  startMusic();
+};
+
+/* envelope click */
+env.onclick=()=>{
+  env.classList.toggle("open");
+  startMusic();
+};
+
+/* 🎵 hidden background music */
+let ctx=null,playing=false,timer=null,next=0;
+const bpm=92,step=(60/bpm)/2;
+const melody=[0,4,7,12,7,4,0,4,7,9,7,4,2,4,0,-3];
+let i=0;
+
+function f(semi){return 440*Math.pow(2,semi/12)}
+function tone(freq,t,d){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type="triangle";o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.08,t+.01);
+  g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(ctx.destination);
+  o.start(t);o.stop(t+d+.02);
+}
+function sched(){
+  while(ctx.currentTime+.12>next){
+    tone(f(melody[i%melody.length]),next,step*1.6);
+    next+=step;i++;
+  }
+}
+function startMusic(){
+  if(playing) return;
+  ctx=new (window.AudioContext||webkitAudioContext)();
+  next=ctx.currentTime+.05;
+  playing=true;
+  timer=setInterval(sched,25);
+}
+
+/* sparkles */
+function sparkle(){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.textContent=["✨","💫","🌸","⭐"][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.bottom="-10vh";
+  s.style.animationDuration=(10+Math.random()*10)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),20000);
+}
+setInterval(sparkle,900);
+</script>
+
+</body>
+</html>
